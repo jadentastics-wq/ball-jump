@@ -8,7 +8,7 @@ class $modify(PlayerObject) {
     template <class F>
     void asCube(F&& action) {
         bool wasBall = m_isBall;
-        m_isBall = false;
+        if (Mod::get()->getSettingValue<bool>("enabled")) m_isBall = false;
         action();
         m_isBall = wasBall;
     }
